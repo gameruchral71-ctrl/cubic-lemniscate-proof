@@ -14,7 +14,9 @@ So the Erdős–Herzog–Piranian conjecture ([Erdős Problem #114](https://www.
 - B. E. Dahlke, *The cubic Erdős–Herzog–Piranian lemniscate inequality* (Zenodo, May 2026): a written proof, using the same Eremenko–Hayman reduction, then a Chebyshev/Joukowski substitution and a three-branch estimate.
 - B. Chatelet, *Erdős–Herzog–Piranian conjecture — proof for d=3* (Aug 2026): a write-up plus a Lean development ([plasma-ai/erdos](https://github.com/plasma-ai/erdos)) that takes the reduction as a hypothesis.
 
-We had missed both, because erdosproblems.com is not reachable from the environment used here. A. Eremenko pointed them out. Ours is an independent third proof by a different route: an exact identity at the cusp at $z^3-1$, plus ball arithmetic. It is written up in [`paper/main.pdf`](paper/main.pdf). After reading that write-up, Eremenko said the desingularization of the integral seems correct; that is not a full review.
+A later claim (19 Oct 2026) by Plasma AI, the group behind the repository hosting Chatelet's Lean code, uses the same one-parameter family with ball arithmetic and also proves the equality case.
+
+We had missed the two earlier claims, because erdosproblems.com is not reachable from the environment used here. A. Eremenko pointed them out. Ours is an independent third proof by a different route: an exact identity at the cusp at $z^3-1$, plus ball arithmetic. It is written up in [`paper/main.pdf`](paper/main.pdf). After reading that write-up, Eremenko said the desingularization of the integral seems correct; that is not a full review.
 
 Also relevant: the [MendozaLab census for $3\le n\le 14$](https://github.com/MendozaLab/erdos-experiments) was publicly challenged ([issue #4](https://github.com/MendozaLab/erdos-experiments/issues/4)) and its author describes it as "a computational census, not a proof".
 
