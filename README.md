@@ -149,3 +149,9 @@ is bounded above by (a) and (b). The variable is written relative to $t_c$, as $
 | `explore3b.py`, `proto_G.py` | non-rigorous exploration ($L(\theta)$ table, $G(\alpha)$) |
 | `logs/` | full output of the verification runs |
 | `paper/main.pdf`, `paper/main.tex` | written proof (4 pages) |
+
+---
+
+## Licence
+
+Code in this repository is released under the [MIT License](LICENSE). Contributions and bug reports are welcome as GitHub issues or pull requests.
