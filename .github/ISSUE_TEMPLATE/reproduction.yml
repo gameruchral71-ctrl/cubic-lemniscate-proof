@@ -1,0 +1,26 @@
+name: Reproduction report or problem
+description: You ran the verification; tell us whether it passed on your machine, or what failed.
+labels: ["reproduction"]
+body:
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Everything passed
+        - Something failed or did not finish
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, python-flint version, and which scripts you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Last lines of the output, or the full log.
+      render: text
