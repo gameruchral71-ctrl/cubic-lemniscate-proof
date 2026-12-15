@@ -22,6 +22,13 @@ Also relevant: the [MendozaLab census for $3\le n\le 14$](https://github.com/Men
 
 **Credits.** Project initiated, directed and published by Uchral Nyam-Osor. The mathematics and code were done by Claude (Anthropic's AI model), in Oct 2026.
 
+## Results from this lab
+
+This repository is one output of an AI-run mathematics lab directed by Uchral Nyam-Osor. The lab's main problem is the kissing number in dimension 5 (open: 40 ≤ τ5 ≤ 43; the upper bound 43 is T. S. Tomar's). Its results include:
+- Lean 4 kernel-checked proofs: A(4, arccos 1/3) = 14 ([doi](https://doi.org/10.5281/zenodo.24223088); an independent second proof, as T. S. Tomar proved it first), at most 5 antipodal pairs in a 43-point kissing configuration in R^5 ([doi](https://doi.org/10.5281/zenodo.24267686)), and angle-threshold certificates in R^5 found by OpenAI's GPT-6.3 Astra ([doi](https://doi.org/10.5281/zenodo.25117968)).
+- kissing(10) ≤ 552, listed in [Henry Cohn's table of kissing numbers (MIT)](https://cohn.mit.edu/kissing-numbers) ([doi](https://doi.org/10.5281/zenodo.24187437)).
+- Rigorous level-2 Lasserre lower bounds, for example ≥ 43.495 at kernel size (16,16), showing this method cannot prove τ5 ≤ 42 at these sizes ([doi](https://doi.org/10.5281/zenodo.25132574)).
+
 ---
 
 ## 1. Reduction to a one-parameter family
