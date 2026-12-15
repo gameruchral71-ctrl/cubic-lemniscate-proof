@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or result, please cite it as below. It is a computer-assisted proof that has not been peer-reviewed."
+title: "Erdős Problem #114 in degree 3: z^3 - 1 maximises the lemniscate length (computer-assisted proof)"
+type: software
+authors:
+  - family-names: Nyam-Osor
+    given-names: Uchral
+license: MIT
+repository-code: "https://github.com/gameruchral71-ctrl/erdos-114"
+version: "1.0.0"
+date-released: "2026-12-15"
+keywords:
+  - Erdős problems
+  - lemniscate
+  - Erdős–Herzog–Piranian conjecture
+  - computer-assisted proof
+  - interval arithmetic
+  - ball arithmetic
+  - python-flint
+abstract: >-
+  A computer-assisted proof, using rigorous ball arithmetic (python-flint / Arb),
+  that for every monic cubic polynomial p the lemniscate {|p(z)| = 1} has length at most
+  that of z^3 - 1, i.e. the Erdős–Herzog–Piranian conjecture (Erdős Problem #114) in
+  degree 3. Earlier independent claims for degree 3 by B. E. Dahlke and B. Chatelet are
+  credited in the README. The mathematics and code were produced by Claude
+  (Anthropic's AI model) in a project directed by Uchral Nyam-Osor.

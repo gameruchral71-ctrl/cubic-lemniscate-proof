@@ -1,5 +1,7 @@
 # Erdős Problem #114 in degree 3: $z^3-1$ maximises the lemniscate length
 
+[![verify](https://github.com/gameruchral71-ctrl/erdos-114/actions/workflows/verify.yml/badge.svg)](https://github.com/gameruchral71-ctrl/erdos-114/actions/workflows/verify.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) ![peer review: none yet](https://img.shields.io/badge/peer%20review-none%20yet-lightgrey.svg)
+
 **Claim.** For every monic cubic $p$, the length of the lemniscate $E(p)=\{z\in\mathbb C:|p(z)|=1\}$ is at most the length for $z^3-1$:
 $$
 \ell(E(p))\le \ell(E(z^3-1)) = 2^{1/3}B\!\left(\tfrac16,\tfrac12\right)=9.17972422234315\ldots
@@ -7,6 +9,24 @@ $$
 So the Erdős–Herzog–Piranian conjecture ([Erdős Problem #114](https://www.erdosproblems.com/114), \$250 prize for all degrees) holds for $n=3$.
 
 **Status.** This is a computer-assisted proof. It has **not been peer-reviewed**. Earlier proofs of $n=3$ have been claimed by Dahlke and by Chatelet (see below); this is an independent one. It settles one degree only, so the problem (and its prize) stays open.
+
+## Reproduce it
+
+Everything is plain Python with rigorous ball arithmetic ([python-flint](https://github.com/flintlib/python-flint), the Arb library). No step relies on floating-point luck: each region of parameter space is enclosed in balls, and every bound is proved for the whole ball.
+
+```bash
+git clone https://github.com/gameruchral71-ctrl/erdos-114 && cd erdos-114
+pip install -r requirements.txt
+python3 sanity_checks.py | python3 ci/check_sanity.py   # float sanity checks of the lemmas, seconds
+python3 part1_small_alpha.py 0.02 40                    # rigorous Part 1, about 3 minutes
+for k in 0 1 2 3; do ci/run_part2_chunk.sh $k; done     # rigorous Part 2, about 80 CPU-minutes, chunks run in parallel
+```
+
+Each rigorous pass ends with a `PART 1 DONE` / `PART 2 DONE` line. [Continuous integration](.github/workflows/verify.yml) reruns the sanity checks and Part 1 on every push, and the complete proof (all four Part 2 chunks) on every push to `main`, monthly, and on demand. Our own logs are in [`logs/`](logs).
+
+## Why it matters
+
+Erdős, Herzog and Piranian (1958) asked which monic polynomial of degree n has the longest lemniscate {|p(z)| = 1}; the conjectured answer is z^n − 1. It is one of the best-known Erdős problems (with a prize). It is proved for n = 2 and for all sufficiently large n, with no explicit threshold. Degree 3 is the first case not covered; several independent proofs for it have been claimed, none of them peer-reviewed yet (see below). This repository gives one of them as a complete, rerunnable, machine-verified argument, so that anyone can check it rather than trust it.
 
 **Previously known.** $n=1$ is trivial. $n=2$ is due to Eremenko–Hayman (1999). Tao ([arXiv:2512.12455](https://arxiv.org/abs/2512.12455), Dec 2025) proved the conjecture for all *sufficiently large* $n$, with no explicit threshold.
 
@@ -153,6 +173,9 @@ is bounded above by (a) and (b). The variable is written relative to $t_c$, as $
 | `part1_small_alpha.py` | region $\alpha\le0.02$, tail lemma (c) |
 | `part2_large_alpha.py` | region $\alpha\ge0.02$ |
 | `sanity_checks.py` | independent float checks of the lemmas |
+| `ci/` | pass/fail wrappers used by continuous integration |
+| `.github/workflows/verify.yml` | reruns the verification on GitHub Actions |
+| `CITATION.cff` | how to cite this repository |
 | `explore3b.py`, `proto_G.py` | non-rigorous exploration ($L(\theta)$ table, $G(\alpha)$) |
 | `logs/` | full output of the verification runs |
 | `paper/main.pdf`, `paper/main.tex` | written proof (4 pages) |

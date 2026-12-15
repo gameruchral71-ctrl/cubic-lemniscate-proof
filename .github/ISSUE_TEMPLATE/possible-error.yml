@@ -1,0 +1,23 @@
+name: Possible error in the proof or code
+description: Report a step in the proof, the paper or the scripts that looks wrong.
+labels: ["possible-error"]
+body:
+  - type: textarea
+    id: where
+    attributes:
+      label: Where
+      description: File and line, section of the README, or page of paper/main.pdf.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: The claim, and why you think it fails. A counterexample or a numeric value helps.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce (if it is a code issue)
+      description: Command, Python version, python-flint version, and output.

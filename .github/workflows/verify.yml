@@ -1,0 +1,56 @@
+name: verify
+
+# Quick checks on every push and pull request (~4 min).
+# The full rigorous proof (Part 1 + all four Part 2 chunks, ~80 CPU-minutes)
+# runs on pushes to main, on a monthly schedule, and on demand.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  quick:
+    name: sanity checks + Part 1 (small alpha)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Sanity checks of the lemmas (float sampling)
+        run: python3 sanity_checks.py | python3 ci/check_sanity.py
+      - name: Part 1 (rigorous, alpha in [0, 0.02])
+        run: |
+          python3 part1_small_alpha.py 0.02 40 | tee out_part1.log
+          grep -q "^PART 1 DONE" out_part1.log
+
+  full:
+    name: Part 2 chunk ${{ matrix.chunk }} (rigorous, alpha >= 0.02)
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ci/run_part2_chunk.sh ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part2-chunk-${{ matrix.chunk }}-log
+          path: out_part2_chunk${{ matrix.chunk }}.log
