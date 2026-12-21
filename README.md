@@ -48,6 +48,7 @@ This repository is one output of an AI-run mathematics lab directed by Uchral Ny
 - Lean 4 kernel-checked proofs: A(4, arccos 1/3) = 14 ([doi](https://doi.org/10.5281/zenodo.24223088); an independent second proof, as T. S. Tomar proved it first), at most 5 antipodal pairs in a 43-point kissing configuration in R^5 ([doi](https://doi.org/10.5281/zenodo.24267686)), and angle-threshold certificates in R^5 found by OpenAI's GPT-6.3 Astra ([doi](https://doi.org/10.5281/zenodo.25117968)).
 - kissing(10) ≤ 552, listed in [Henry Cohn's table of kissing numbers (MIT)](https://cohn.mit.edu/kissing-numbers) ([doi](https://doi.org/10.5281/zenodo.24187437)).
 - Rigorous level-2 Lasserre lower bounds, for example ≥ 43.495 at kernel size (16,16), showing this method cannot prove τ5 ≤ 42 at these sizes ([doi](https://doi.org/10.5281/zenodo.25132574)).
+- Two theorems found by OpenAI's Astra 6.3 and checked step by step in the lab. Both are about restricted 5-dimensional configurations, not τ5 itself. A packing whose centres are a lattice and one translate of it, L ∪ (t+L), has at most 40 contacts per sphere, and this is sharp ([doi](https://doi.org/10.5281/zenodo.25480821)). A kissing configuration in R^5 whose only acute angle is 60° has at most 40 points, and the only 40-point cases are D5 and Leech's L5 ([doi](https://doi.org/10.5281/zenodo.25492841)).
 
 ---
 
