@@ -8,7 +8,11 @@ $$
 $$
 So the Erdős–Herzog–Piranian conjecture ([Erdős Problem #114](https://www.erdosproblems.com/114), \$250 prize for all degrees) holds for $n=3$.
 
-**Status.** This is a computer-assisted proof. It has **not been peer-reviewed**. Earlier proofs of $n=3$ have been claimed by Dahlke and by Chatelet (see below); this is an independent one. It settles one degree only, so the problem (and its prize) stays open.
+**Status.** This is a computer-assisted proof. It has **not been peer-reviewed**. Earlier proofs of $n=3$ have been claimed by Dahlke and by Chatelet (see below); this is an independent one. It settles one degree only. A later preprint claims the conjecture in every degree; see Recent developments.
+
+## Recent developments
+
+On 9 Nov 2026 Teng Zhang posted [arXiv:2611.12830](https://arxiv.org/abs/2611.12830), "A proof of the Erdős-Herzog-Piranian lemniscate conjecture". It claims the conjecture for every degree $n\ge 1$, with equality exactly for $(z-z_0)^n-e^{i\theta}$; the proof is partly computer-assisted (rigorous estimates for $4\le n\le 255$). The [problem page](https://www.erdosproblems.com/114) now links it. This is the author's own claim; we have not checked it. If it holds, it includes degree 3, where it relies on Dahlke's proof; the proof here remains an independent check of that case.
 
 ## Reproduce it
 
