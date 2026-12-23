@@ -1,6 +1,6 @@
 # Erdős Problem #114 in degree 3: $z^3-1$ maximises the lemniscate length
 
-[![verify](https://github.com/gameruchral71-ctrl/erdos-114/actions/workflows/verify.yml/badge.svg)](https://github.com/gameruchral71-ctrl/erdos-114/actions/workflows/verify.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) ![peer review: none yet](https://img.shields.io/badge/peer%20review-none%20yet-lightgrey.svg)
+[![verify](https://github.com/gameruchral71-ctrl/cubic-lemniscate-proof/actions/workflows/verify.yml/badge.svg)](https://github.com/gameruchral71-ctrl/cubic-lemniscate-proof/actions/workflows/verify.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg) ![peer review: none yet](https://img.shields.io/badge/peer%20review-none%20yet-lightgrey.svg)
 
 **Claim.** For every monic cubic $p$, the length of the lemniscate $E(p)=\{z\in\mathbb C:|p(z)|=1\}$ is at most the length for $z^3-1$:
 $$
@@ -19,7 +19,7 @@ On 9 Nov 2026 Teng Zhang posted [arXiv:2611.12830](https://arxiv.org/abs/2611.12
 Everything is plain Python with rigorous ball arithmetic ([python-flint](https://github.com/flintlib/python-flint), the Arb library). No step relies on floating-point luck: each region of parameter space is enclosed in balls, and every bound is proved for the whole ball.
 
 ```bash
-git clone https://github.com/gameruchral71-ctrl/erdos-114 && cd erdos-114
+git clone https://github.com/gameruchral71-ctrl/cubic-lemniscate-proof && cd cubic-lemniscate-proof
 pip install -r requirements.txt
 python3 sanity_checks.py | python3 ci/check_sanity.py   # float sanity checks of the lemmas, seconds
 python3 part1_small_alpha.py 0.02 40                    # rigorous Part 1, about 3 minutes
