@@ -23,10 +23,10 @@ git clone https://github.com/gameruchral71-ctrl/erdos-114 && cd erdos-114
 pip install -r requirements.txt
 python3 sanity_checks.py | python3 ci/check_sanity.py   # float sanity checks of the lemmas, seconds
 python3 part1_small_alpha.py 0.02 40                    # rigorous Part 1, about 3 minutes
-for k in 0 1 2 3; do ci/run_part2_chunk.sh $k; done     # rigorous Part 2, about 80 CPU-minutes, chunks run in parallel
+for k in 0 1 2 3; do ci/run_part2_chunk.sh $k & done; wait   # rigorous Part 2, about 80 CPU-minutes, four chunks in parallel
 ```
 
-Each rigorous pass ends with a `PART 1 DONE` / `PART 2 DONE` line. [Continuous integration](.github/workflows/verify.yml) reruns the sanity checks and Part 1 on every push, and the complete proof (all four Part 2 chunks) on every push to `main`, monthly, and on demand. Our own logs are in [`logs/`](logs).
+Each rigorous pass ends with a `PART 1 DONE` / `PART 2 DONE` line; Part 2 is complete when all four `out_part2_chunk*.log` files have one. Fast unit tests, including inputs that must be rejected, run with `pip install pytest && python3 -m pytest`. [Continuous integration](.github/workflows/verify.yml) reruns the tests, the sanity checks and Part 1 on every pull request, and the complete proof (all four Part 2 chunks) on every push to `main`, monthly, and on demand. Our own logs are in [`logs/`](logs).
 
 ## Why it matters
 
@@ -181,6 +181,7 @@ is bounded above by (a) and (b). The variable is written relative to $t_c$, as $
 | `part1_small_alpha.py` | region $\alpha\le0.02$, tail lemma (c) |
 | `part2_large_alpha.py` | region $\alpha\ge0.02$ |
 | `sanity_checks.py` | independent float checks of the lemmas |
+| `tests/` | fast unit tests of the ball-arithmetic helpers, with controls that must fail |
 | `ci/` | pass/fail wrappers used by continuous integration |
 | `.github/workflows/verify.yml` | reruns the verification on GitHub Actions |
 | `CITATION.cff` | how to cite this repository |

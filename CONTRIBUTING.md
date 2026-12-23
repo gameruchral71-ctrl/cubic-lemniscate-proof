@@ -8,7 +8,8 @@ To check the proof yourself:
 pip install -r requirements.txt
 python3 sanity_checks.py | python3 ci/check_sanity.py     # seconds
 python3 part1_small_alpha.py 0.02 40                      # ~3 min
-for k in 0 1 2 3; do ci/run_part2_chunk.sh $k; done       # ~80 min total, chunks can run in parallel
+for k in 0 1 2 3; do ci/run_part2_chunk.sh $k & done; wait   # ~80 CPU-minutes, four chunks in parallel
+pip install pytest && python3 -m pytest                   # fast unit tests
 ```
 
 Every pass ends with a `PART 1 DONE` or `PART 2 DONE` line. The logs from our own run are in `logs/`.

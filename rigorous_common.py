@@ -13,6 +13,9 @@ import cmath, math
 import numpy as np
 from flint import arb, acb, ctx
 
+if not __debug__:
+    raise SystemExit('Do not use python -O or PYTHONOPTIMIZE here: the proof scripts rely on assert.')
+
 ctx.prec = 80
 
 SQRT3 = arb(3).sqrt()
