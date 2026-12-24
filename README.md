@@ -57,6 +57,7 @@ This repository is one output of an AI-run mathematics lab directed by Uchral Ny
 - Every kissing configuration in R^5 contains at most 80 triples of points with zero sum, and only D5 has 80. The main argument was found by OpenAI's GPT-6.3 Astra; the lab added the 44-point case, so the proof needs only the published bound τ5 ≤ 44 ([doi](https://doi.org/10.5281/zenodo.25535547)).
 - A set of unit vectors in R^5 with no two at an angle strictly between 90° and 120° has at most 40 elements, and only D5 has 40. This is the mirror image of the acute-angle result above ([doi](https://doi.org/10.5281/zenodo.25527789)).
 - The step points of M(c), the largest number of unit vectors in R^5 with all pairwise inner products in [c, 1/2]: at most 8 such vectors exist for every c > 0 (while 10 exist at c = 0), the 7-point threshold is exactly 1/2 − 1/(4cos(2π/7)), and the 9-point sets at c = 0 are classified ([doi](https://doi.org/10.5281/zenodo.25568120)). A restricted 5D result, not about τ5.
+- In R^7 a kissing configuration with no angle strictly between 60° and 90° has at most 126 points, and only E7 has 126; in R^6 the bound is 72, only E6; in R^4 it is 24, only the 24-cell. So every other kissing configuration of these sizes uses such an angle ([doi](https://doi.org/10.5281/zenodo.25585297)). Not about τ5.
 
 ---
 
